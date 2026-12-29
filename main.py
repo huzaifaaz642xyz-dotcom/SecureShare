@@ -698,7 +698,7 @@ def show_login():
         page,
         bg=WHITE,
         width=480,
-        height=500,
+        height=540,
         highlightbackground=BORDER,
         highlightthickness=1
     )
@@ -731,7 +731,7 @@ def show_login():
         font=("Segoe UI", 25, "bold"),
         fg=NAVY,
         bg=WHITE
-    ).pack(pady=(5, 5))
+    ).pack(pady=(0, 5))
 
     tk.Label(
         form,
@@ -761,18 +761,33 @@ def show_login():
 
     password_entry = make_entry(form, show="*")
 
-    make_button(
+    login_button = make_button(
         form,
         "Login",
         login
-    ).pack(fill="x", pady=(5, 12))
+    )
 
-    make_button(
+    login_button.pack(
+        fill="x",
+        pady=(5, 12)
+    )
+
+    create_account_button = make_button(
         form,
         "Create New Account",
         show_register,
         primary=False
-    ).pack(fill="x")
+    )
+
+    create_account_button.configure(
+        width=40,
+        pady=10
+    )
+
+    create_account_button.pack(
+        fill="x",
+        expand=True
+    )
 
 
 # Registration screen
@@ -780,19 +795,106 @@ def show_register():
 
     global username_entry, password_entry, confirm_entry
 
-    clear_screen()
+    global login_background_image
 
+    clear_screen()
     page = tk.Frame(root, bg=BG)
     page.pack(fill="both", expand=True)
+
+    # Create Account background image
+    background_path = (
+        Path(__file__).resolve().parent
+        / "secureshare_login_background_fit.png"
+    )
+
+    if background_path.exists():
+
+        try:
+            # Load the original image
+            original_background = Image.open(
+                background_path
+            ).convert("RGB")
+
+            background_label = tk.Label(
+                page,
+                bd=0
+            )
+
+            background_label.place(
+                x=0,
+                y=0,
+                relwidth=1,
+                relheight=1
+            )
+
+            background_label.lower()
+
+            # Remember the last size to avoid unnecessary resizing
+            last_background_size = [0, 0]
+
+            def resize_register_background(event=None):
+
+                global login_background_image
+
+                try:
+                    width = page.winfo_width()
+                    height = page.winfo_height()
+                except tk.TclError:
+                    return
+
+                if width <= 1 or height <= 1:
+                    return
+
+                if last_background_size == [width, height]:
+                    return
+
+                last_background_size[0] = width
+                last_background_size[1] = height
+
+                # Resize and crop the image to fill the whole window
+                fitted_background = ImageOps.fit(
+                    original_background,
+                    (width, height),
+                    method=Image.Resampling.LANCZOS
+                )
+
+                login_background_image = ImageTk.PhotoImage(
+                    fitted_background
+                )
+
+                background_label.configure(
+                    image=login_background_image
+                )
+
+                # Keep a reference so Tkinter does not remove the image
+                background_label.image = login_background_image
+
+            # Resize the image whenever the page changes size
+            page.bind(
+                "<Configure>",
+                resize_register_background
+            )
+
+            # Set the first image after the page has been drawn
+            page.after(
+                100,
+                resize_register_background
+            )
+
+        except (tk.TclError, OSError) as error:
+            print("Create Account background error:", error)
+            login_background_image = None
 
     card = tk.Frame(
         page,
         bg=WHITE,
-        width=430,
+        width=480,
         height=540,
         highlightbackground=BORDER,
         highlightthickness=1
     )
+
+    card.pack_propagate(False)
 
     card.place(relx=0.5, rely=0.5, anchor="center")
 
