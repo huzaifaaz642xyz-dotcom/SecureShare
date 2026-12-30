@@ -789,6 +789,230 @@ def show_login():
         expand=True
     )
 
+        # Group Members hover section
+    group_members = [
+        "1. Muhammad Huzaifa Aziz (72442)",
+        "2. Gurdeep Kumar (73223)",
+        "3. Abdul Haseeb (71470)",
+        "4. Muhammad Anas (71864)"
+    ]
+
+    # Create the small Group Members information panel
+    group_members_panel = tk.Frame(
+        page,
+        bg=WHITE,
+        highlightbackground=BORDER,
+        highlightthickness=1,
+        bd=0
+    )
+
+    group_members_heading = tk.Label(
+        group_members_panel,
+        text="Group Members",
+        font=("Segoe UI", 10, "bold"),
+        fg=NAVY,
+        bg=WHITE,
+        anchor="w"
+    )
+
+    group_members_heading.pack(
+        fill="x",
+        padx=9,
+        pady=(8, 5)
+    )
+
+    group_member_labels = []
+
+    for member in group_members:
+
+        member_label = tk.Label(
+            group_members_panel,
+            text=member,
+            font=("Segoe UI", 8),
+            fg=TEXT,
+            bg=WHITE,
+            anchor="w",
+            justify="left"
+        )
+
+        member_label.pack(
+            fill="x",
+            padx=9,
+            pady=2
+        )
+
+        group_member_labels.append(member_label)
+
+    # Create the visible hover label
+        group_members_label = tk.Label(
+        page,
+        text="Group Members",
+        font=("Segoe UI", 9, "bold"),
+        fg="#245B87",
+        bg="#E8F1F8",
+        padx=9,
+        pady=5,
+        cursor="hand2",
+        highlightbackground="#B8D0E3",
+        highlightthickness=1
+    )
+
+    # Keep the information panel hidden initially
+    group_members_panel.place_forget()
+
+    # Store the scheduled hide action
+    group_members_hide_job = [None]
+
+    def cancel_group_members_hide(event=None):
+
+        if group_members_hide_job[0] is not None:
+
+            try:
+                page.after_cancel(
+                    group_members_hide_job[0]
+                )
+            except tk.TclError:
+                pass
+
+            group_members_hide_job[0] = None
+
+    def show_group_members(event=None):
+
+        cancel_group_members_hide()
+
+        group_members_panel.place(
+            x=10,
+            rely=1.0,
+            y=-38,
+            anchor="sw",
+            width=group_members_width[0]
+        )
+
+        group_members_panel.lift()
+
+    def hide_group_members(event=None):
+
+        group_members_hide_job[0] = page.after(
+            180,
+            check_group_members_pointer
+        )
+
+    def check_group_members_pointer():
+
+        group_members_hide_job[0] = None
+
+        pointer_x = page.winfo_pointerx()
+        pointer_y = page.winfo_pointery()
+
+        widgets = [
+            group_members_label,
+            group_members_panel,
+            group_members_heading
+        ] + group_member_labels
+
+        for widget in widgets:
+
+            try:
+
+                if not widget.winfo_ismapped():
+                    continue
+
+                left = widget.winfo_rootx()
+                top = widget.winfo_rooty()
+                right = left + widget.winfo_width()
+                bottom = top + widget.winfo_height()
+
+                if (
+                    left <= pointer_x <= right
+                    and top <= pointer_y <= bottom
+                ):
+                    return
+
+            except tk.TclError:
+                continue
+
+        group_members_panel.place_forget()
+
+    # Show the panel when the mouse enters the label
+    group_members_label.bind(
+        "<Enter>",
+        show_group_members
+    )
+
+    group_members_label.bind(
+        "<Leave>",
+        hide_group_members
+    )
+
+    # Keep the panel visible while the mouse moves over its contents
+    hover_widgets = [
+        group_members_panel,
+        group_members_heading
+    ] + group_member_labels
+
+    for widget in hover_widgets:
+
+        widget.bind(
+            "<Enter>",
+            cancel_group_members_hide
+        )
+
+        widget.bind(
+            "<Leave>",
+            hide_group_members
+        )
+
+    # Keep the Group Members section in the free space
+    # to the left of the login card.
+    group_members_width = [140]
+
+    def position_group_members(event=None):
+
+        if event is not None and event.widget != page:
+            return
+
+        available_width = (
+            page.winfo_width() - 480
+        ) // 2 - 20
+
+        group_members_width[0] = max(
+            140,
+            available_width
+        )
+
+        group_members_label.place(
+            x=10,
+            rely=1.0,
+            y=-12,
+            anchor="sw",
+            width=group_members_width[0]
+        )
+
+        group_members_panel.configure(
+            width=group_members_width[0]
+        )
+
+        for member_label in group_member_labels:
+
+            member_label.configure(
+                wraplength=max(
+                    110,
+                    group_members_width[0] - 20
+                )
+            )
+
+    # Adjust the section when the application window is resized
+    page.bind(
+        "<Configure>",
+        position_group_members,
+        add="+"
+    )
+
+    page.after(
+        150,
+        position_group_members
+    )
+
 
 # Registration screen
 def show_register():
