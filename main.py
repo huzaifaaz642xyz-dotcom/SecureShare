@@ -1767,7 +1767,7 @@ def show_upload_files_page():
 
         return
 
-    # Empty message
+           # Empty message
     if not files:
 
         empty_card = tk.Frame(
@@ -1795,121 +1795,122 @@ def show_upload_files_page():
             bg=WHITE
         ).pack(pady=(0, 25))
 
-        return
+    else:
 
-    # Uploaded files table container
-    table_card = tk.Frame(
-        dashboard_content,
-        bg=WHITE,
-        highlightbackground=BORDER,
-        highlightthickness=1
-    )
-
-    table_card.pack(fill="both", expand=True)
-
-    table_frame = tk.Frame(table_card, bg=WHITE)
-    table_frame.pack(fill="both", expand=True, padx=12, pady=12)
-
-    # Table columns
-    columns = (
-        "id",
-        "filename",
-        "file_type",
-        "size",
-        "uploaded"
-    )
-
-    file_table = ttk.Treeview(
-        table_frame,
-        columns=columns,
-        show="headings",
-        height=10,
-        style="SecureShare.Treeview"
-    )
-
-    # Column headings
-    file_table.heading("id", text="ID")
-    file_table.heading("filename", text="File Name")
-    file_table.heading("file_type", text="File Type")
-    file_table.heading("size", text="Size")
-    file_table.heading("uploaded", text="Upload Date & Time")
-
-    # Column widths
-    file_table.column(
-        "id",
-        width=40,
-        minwidth=35,
-        anchor="center",
-        stretch=False
-    )
-
-    file_table.column(
-        "filename",
-        width=185,
-        minwidth=140,
-        anchor="w",
-        stretch=True
-    )
-
-    file_table.column(
-        "file_type",
-        width=65,
-        minwidth=55,
-        anchor="center",
-        stretch=False
-    )
-
-    file_table.column(
-        "size",
-        width=75,
-        minwidth=65,
-        anchor="center",
-        stretch=False
-    )
-
-    file_table.column(
-        "uploaded",
-        width=190,
-        minwidth=175,
-        anchor="center",
-        stretch=False
-    )
-
-    # Vertical scrollbar
-    scrollbar = ttk.Scrollbar(
-        table_frame,
-        orient="vertical",
-        command=file_table.yview
-    )
-
-    file_table.pack(side="left", fill="both", expand=True)
-    scrollbar.pack(side="right", fill="y")
-
-    configure_table_appearance(
-        file_table,
-        table_frame,
-        scrollbar
-    )
-
-    # Insert uploaded files
-    for index, file in enumerate(files):
-
-        file_table.insert(
-            "",
-            "end",
-            values=table_cell_values(
-                file["id"],
-                file["original_filename"],
-                get_file_type(file["original_filename"]),
-                format_file_size(file["file_size"]),
-                format_upload_time(file["uploaded_at"])
-            ),
-            tags=(
-                "evenrow" if index % 2 == 0 else "oddrow",
-            )
+        # Uploaded files table container
+        table_card = tk.Frame(
+            dashboard_content,
+            bg=WHITE,
+            highlightbackground=BORDER,
+            highlightthickness=1
         )
 
-        tk.Label(
+        table_card.pack(fill="both", expand=True)
+
+        table_frame = tk.Frame(table_card, bg=WHITE)
+        table_frame.pack(fill="both", expand=True, padx=12, pady=12)
+
+        # Table columns
+        columns = (
+            "id",
+            "filename",
+            "file_type",
+            "size",
+            "uploaded"
+        )
+
+        file_table = ttk.Treeview(
+            table_frame,
+            columns=columns,
+            show="headings",
+            height=10,
+            style="SecureShare.Treeview"
+        )
+
+        # Column headings
+        file_table.heading("id", text="ID")
+        file_table.heading("filename", text="File Name")
+        file_table.heading("file_type", text="File Type")
+        file_table.heading("size", text="Size")
+        file_table.heading("uploaded", text="Upload Date & Time")
+
+        # Column widths
+        file_table.column(
+            "id",
+            width=40,
+            minwidth=35,
+            anchor="center",
+            stretch=False
+        )
+
+        file_table.column(
+            "filename",
+            width=185,
+            minwidth=140,
+            anchor="w",
+            stretch=True
+        )
+
+        file_table.column(
+            "file_type",
+            width=65,
+            minwidth=55,
+            anchor="center",
+            stretch=False
+        )
+
+        file_table.column(
+            "size",
+            width=75,
+            minwidth=65,
+            anchor="center",
+            stretch=False
+        )
+
+        file_table.column(
+            "uploaded",
+            width=190,
+            minwidth=175,
+            anchor="center",
+            stretch=False
+        )
+
+        # Vertical scrollbar
+        scrollbar = ttk.Scrollbar(
+            table_frame,
+            orient="vertical",
+            command=file_table.yview
+        )
+
+        file_table.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+
+        configure_table_appearance(
+            file_table,
+            table_frame,
+            scrollbar
+        )
+
+        # Insert uploaded files
+        for index, file in enumerate(files):
+
+            file_table.insert(
+                "",
+                "end",
+                values=table_cell_values(
+                    file["id"],
+                    file["original_filename"],
+                    get_file_type(file["original_filename"]),
+                    format_file_size(file["file_size"]),
+                    format_upload_time(file["uploaded_at"])
+                ),
+                tags=(
+                    "evenrow" if index % 2 == 0 else "oddrow",
+                )
+            )
+
+    # Upload security note
+    tk.Label(
         dashboard_content,
         text=(
             "Security Note: When you upload a file, it is "
