@@ -3890,21 +3890,49 @@ def show_account_settings_page():
         update_password
     ).pack(anchor="w", pady=(0, 5))
 
-    # Security information
+        # Password hashing security note
     tk.Label(
         dashboard_content,
         text=(
             "Security Note: Your new password is protected using "
-            "PBKDF2-HMAC-SHA256. Your existing RSA key pair is kept "
-            "unchanged, so your uploaded files and sharing records "
-            "continue to work."
+            "PBKDF2-HMAC-SHA256 with 600,000 iterations and a random salt."
         ),
         font=("Segoe UI", 9),
         fg=MUTED,
         bg=BG,
         wraplength=680,
         justify="left"
-    ).pack(anchor="w", pady=(12, 0))
+    ).pack(anchor="w", pady=(12, 5))
+
+    # RSA private key protection security note
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: Your current password is used to unlock "
+            "your existing encrypted RSA private key before it is "
+            "protected again using your new password."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=680,
+        justify="left"
+    ).pack(anchor="w", pady=(0, 5))
+
+    # RSA key pair preservation security note
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: When you change your password, your existing "
+            "RSA key pair is preserved, so you can continue accessing "
+            "your previously uploaded and shared files."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=680,
+        justify="left"
+    ).pack(anchor="w", pady=(0, 5))
 
     # Delete account card
     delete_card = tk.Frame(
