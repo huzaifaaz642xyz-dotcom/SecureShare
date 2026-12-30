@@ -3285,12 +3285,40 @@ def show_my_shared_files_page():
         bg=BG,
         wraplength=680,
         justify="left"
-    ).pack(anchor="w", pady=(12, 0))
+        ).pack(anchor="w", pady=(12, 0))
+
+    # Access revocation security note
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: When you revoke access to a shared file, "
+            "the recipient can no longer view or download it through "
+            "the application."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=680,
+        justify="left"
+    ).pack(anchor="w", pady=(12, 5))
+
+    # Downloaded copy security note
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: Revoking access cannot delete a copy "
+            "that the recipient has already downloaded."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=680,
+        justify="left"
+    ).pack(anchor="w", pady=(0, 5))
 
 
 # Activity History page
 def show_activity_history_page():
-
     tk.Label(
         dashboard_content,
         text="Activity History",
