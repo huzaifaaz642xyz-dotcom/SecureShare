@@ -1991,21 +1991,9 @@ def show_share_files_page():
         justify="left"
     ).pack(anchor="w", padx=22, pady=(0, 18))
 
-    tk.Label(
-        share_card,
-        text=(
-            "Security Note: When you share a file, its AES "
-            "encryption key is protected using the recipient's "
-            "RSA public key so that only their private key can unlock it."
-        ),
-        font=("Segoe UI", 9),
-        fg=MUTED,
-        bg=WHITE,
-        wraplength=650,
-        justify="left"
-    ).pack(anchor="w", padx=22, pady=(0, 18))
+    
 
-    # Check uploaded files
+        # Check uploaded files
     if not files:
 
         tk.Label(
@@ -2022,6 +2010,21 @@ def show_share_files_page():
             lambda: show_dashboard_page("Upload Files"),
             primary=False
         ).pack(anchor="w", padx=22, pady=(0, 20))
+
+        # Share security note
+        tk.Label(
+            dashboard_content,
+            text=(
+                "Security Note: When you share a file, its AES "
+                "encryption key is protected using the recipient's "
+                "RSA public key so that only their private key can unlock it."
+            ),
+            font=("Segoe UI", 9),
+            fg=MUTED,
+            bg=BG,
+            wraplength=650,
+            justify="left"
+        ).pack(anchor="w", pady=(12, 5))
 
         return
 
@@ -2407,12 +2410,27 @@ def show_share_files_page():
 
         show_dashboard_page("Share Files")
 
-    # Share button
+        # Share button
     make_button(
         share_card,
         "Share File",
         share_selected_file
     ).pack(anchor="w", padx=22, pady=(0, 22))
+
+    # Share security note
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: When you share a file, its AES "
+            "encryption key is protected using the recipient's "
+            "RSA public key so that only their private key can unlock it."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=650,
+        justify="left"
+    ).pack(anchor="w", pady=(12, 5))
 
 
 # Show a text file preview inside the application
