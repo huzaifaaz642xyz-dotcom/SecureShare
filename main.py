@@ -1563,21 +1563,21 @@ def show_dashboard_home():
         cards_row,
         "Account",
         "Active",
-        "Your SecureShare account is ready."
+        "Your SecureShare account is ready to use."
     )
 
     make_info_card(
         cards_row,
         "Password Security",
         "Protected",
-        "Your password is stored using PBKDF2 hashing."
+        "Your password is protected using PBKDF2-HMAC-SHA256 with 600,000 iterations and a random salt."
     )
 
     make_info_card(
         cards_row,
         "File Upload",
         "Available",
-        "Upload files using AES-256-GCM encryption."
+        "Upload files securely using AES-256-GCM encryption."
     )
 
     # Getting started section
@@ -1909,6 +1909,20 @@ def show_upload_files_page():
             )
         )
 
+        tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: When you upload a file, it is "
+            "automatically encrypted using AES-256-GCM "
+            "before being saved in the encrypted storage folder."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=650,
+        justify="left"
+    ).pack(anchor="w", pady=(12, 5))
+
 
 # Share Files page
 def show_share_files_page():
@@ -1970,6 +1984,20 @@ def show_share_files_page():
             "using their SecureShare ID, and choose an access permission."
         ),
         font=("Segoe UI", 10),
+        fg=MUTED,
+        bg=WHITE,
+        wraplength=650,
+        justify="left"
+    ).pack(anchor="w", padx=22, pady=(0, 18))
+
+    tk.Label(
+        share_card,
+        text=(
+            "Security Note: When you share a file, its AES "
+            "encryption key is protected using the recipient's "
+            "RSA public key so that only their private key can unlock it."
+        ),
+        font=("Segoe UI", 9),
         fg=MUTED,
         bg=WHITE,
         wraplength=650,
@@ -2465,6 +2493,7 @@ def show_received_files_page():
         bg=BG
     ).pack(anchor="w", pady=(5, 15))
 
+
     # Get received files
     try:
 
@@ -2838,6 +2867,35 @@ def show_received_files_page():
         wraplength=650,
         justify="left"
     ).pack(anchor="w", pady=(12, 0))
+
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: When someone shares a file with you, "
+            "its AES encryption key is protected using your RSA "
+            "public key with RSA-OAEP and SHA-256."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=650,
+        justify="left"
+    ).pack(anchor="w", pady=(12, 8))
+
+    tk.Label(
+        dashboard_content,
+        text=(
+            "Security Note: When you view or download a shared file, "
+            "your RSA private key unlocks its AES encryption key. "
+            "The file is then decrypted using AES-256-GCM, and its "
+            "SHA-256 hash is checked to verify its integrity."
+        ),
+        font=("Segoe UI", 9),
+        fg=MUTED,
+        bg=BG,
+        wraplength=650,
+        justify="left"
+    ).pack(anchor="w", pady=(0, 5))
 
 
 # My Shared Files page
