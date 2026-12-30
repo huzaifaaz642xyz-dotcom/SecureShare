@@ -2576,6 +2576,37 @@ def show_received_files_page():
             bg=WHITE
         ).pack(pady=(0, 25))
 
+        # Receiving security note
+        tk.Label(
+            dashboard_content,
+            text=(
+                "Security Note: When someone shares a file with you, "
+                "its AES encryption key is protected using your RSA "
+                "public key with RSA-OAEP and SHA-256."
+            ),
+            font=("Segoe UI", 9),
+            fg=MUTED,
+            bg=BG,
+            wraplength=650,
+            justify="left"
+        ).pack(anchor="w", pady=(12, 8))
+
+        # Viewing and downloading security note
+        tk.Label(
+            dashboard_content,
+            text=(
+                "Security Note: When you view or download a shared file, "
+                "your RSA private key unlocks its AES encryption key. "
+                "The file is then decrypted using AES-256-GCM, and its "
+                "SHA-256 hash is checked to verify its integrity."
+            ),
+            font=("Segoe UI", 9),
+            fg=MUTED,
+            bg=BG,
+            wraplength=650,
+            justify="left"
+        ).pack(anchor="w", pady=(0, 5))
+
         return
 
     # Table container
