@@ -3890,7 +3890,7 @@ def show_account_settings_page():
         update_password
     ).pack(anchor="w", pady=(0, 5))
 
-        # Password hashing security note
+   # Password hashing security note
     tk.Label(
         dashboard_content,
         text=(
