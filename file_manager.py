@@ -3,6 +3,8 @@ from pathlib import Path
 import secrets
 import sqlite3
 
+from app_paths import STORAGE_DIR
+
 from database import (
     database_connection,
     log_activity,
@@ -17,12 +19,6 @@ from security import (
 )
 
 
-# Folder for storing encrypted files
-STORAGE_DIR = (
-    Path(__file__).resolve().parent
-    / "storage"
-    / "encrypted_files"
-)
 
 
 # Upload and encrypt a file
