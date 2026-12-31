@@ -1027,9 +1027,9 @@ def show_register():
     page = tk.Frame(root, bg=BG)
     page.pack(fill="both", expand=True)
 
-    # Create Account background image
+       # Create Account background image
     background_path = (
-        Path(__file__).resolve().parent
+        RESOURCE_DIR
         / "secureshare_login_background_fit.png"
     )
 
