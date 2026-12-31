@@ -5,7 +5,9 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 # SecureShare logo and application icon files
-APP_DIRECTORY = Path(__file__).resolve().parent
+from app_paths import RESOURCE_DIR
+
+APP_DIRECTORY = RESOURCE_DIR
 LOGO_PATH = APP_DIRECTORY / "SecureShare_Logo_Transparent.webp"
 APP_ICON_PATH = APP_DIRECTORY / "secureshare.ico"
 
@@ -611,9 +613,9 @@ def show_login():
 
     # Login background image
     background_path = (
-        Path(__file__).resolve().parent
-        / "secureshare_login_background_fit.png"
-    )
+    RESOURCE_DIR
+    / "secureshare_login_background_fit.png"
+)
 
     if background_path.exists():
 

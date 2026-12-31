@@ -4,6 +4,8 @@ import hashlib
 import secrets
 import hmac
 
+from app_paths import DB_FILE
+
 from pathlib import Path
 from contextlib import contextmanager
 
@@ -16,8 +18,6 @@ from security import (
 )
 
 
-# Database location
-DB_FILE = Path(__file__).resolve().parent / "secureshare.db"
 
 # Password hashing iterations
 PASSWORD_ITERATIONS = 600_000
